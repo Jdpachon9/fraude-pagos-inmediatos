@@ -1,0 +1,164 @@
+{
+  "conteos": {
+    "transferencias": {
+      "leídas": 364878,
+      "limpias": 363760
+    },
+    "clientes": {
+      "leídas": 10080
+    },
+    "cuentas": {
+      "leídas": 10080
+    },
+    "llaves": {
+      "leídas": 110606
+    },
+    "eventos": {
+      "leídas": 365387
+    },
+    "sims": {
+      "leídas": 679
+    },
+    "reclamos": {
+      "leídas": 1020
+    },
+    "alertas": {
+      "leídas": 3276
+    },
+    "cerradas": {
+      "leídas": 39
+    },
+    "bodega": {
+      "dim_fecha": 214,
+      "dim_cliente": 10080,
+      "dim_llave": 97313,
+      "fact_transferencia": 363760,
+      "fact_evento_seguridad": 365387,
+      "fact_cambio_sim": 679,
+      "fact_reclamo": 1019,
+      "etiqueta": 1030,
+      "cuenta_cerrada": 39
+    }
+  },
+  "hallazgos": [
+    {
+      "fuente": "transferencias",
+      "regla": "Líneas JSON ilegibles",
+      "filas": 0,
+      "accion": "Se descartan",
+      "detalle": ""
+    },
+    {
+      "fuente": "clientes",
+      "regla": "Cédula y celular",
+      "filas": 10080,
+      "accion": "Se usan solo para cruzar fuentes y no entran a la bodega",
+      "detalle": "la bodega identifica al cliente por su código interno"
+    },
+    {
+      "fuente": "llaves",
+      "regla": "Llaves repetidas en el directorio",
+      "filas": 0,
+      "accion": "Se conserva la primera",
+      "detalle": ""
+    },
+    {
+      "fuente": "llaves",
+      "regla": "Llaves (celulares, cédulas, correos)",
+      "filas": 110606,
+      "accion": "Se reemplazan por un hash",
+      "detalle": "la bodega no guarda el valor de la llave"
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Retransmisiones (misma transacción dos veces)",
+      "filas": 1118,
+      "accion": "Se elimina la copia",
+      "detalle": ""
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Horas en UTC mezcladas con hora de Bogotá",
+      "filas": 72858,
+      "accion": "Todo se convierte a hora de Bogotá",
+      "detalle": "un componente del switch registra en UTC"
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Montos como texto con formato colombiano",
+      "filas": 109237,
+      "accion": "Se convierten a número",
+      "detalle": ""
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Fecha o monto inválido",
+      "filas": 0,
+      "accion": "Cuarentena",
+      "detalle": ""
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Cuenta de origen que no está en el maestro",
+      "filas": 0,
+      "accion": "Cuarentena",
+      "detalle": ""
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Llave destino que no está en el directorio",
+      "filas": 0,
+      "accion": "Cuarentena",
+      "detalle": ""
+    },
+    {
+      "fuente": "transferencias",
+      "regla": "Descripciones con números o correos",
+      "filas": 19032,
+      "accion": "Se tapan antes de guardar",
+      "detalle": ""
+    },
+    {
+      "fuente": "eventos",
+      "regla": "Eventos de clientes que no existen",
+      "filas": 0,
+      "accion": "Se descartan",
+      "detalle": ""
+    },
+    {
+      "fuente": "sims",
+      "regla": "Celulares en formatos distintos (+57, paréntesis, guiones)",
+      "filas": 390,
+      "accion": "Se dejan los 10 dígitos para cruzar con el cliente",
+      "detalle": ""
+    },
+    {
+      "fuente": "sims",
+      "regla": "Avisos de SIM de números que no son clientes",
+      "filas": 0,
+      "accion": "Se descartan",
+      "detalle": ""
+    },
+    {
+      "fuente": "reclamos",
+      "regla": "Reclamos sin ID de transacción",
+      "filas": 63,
+      "accion": "Se emparejan por cliente, fecha y monto (62 recuperados)",
+      "detalle": ""
+    },
+    {
+      "fuente": "etiquetas",
+      "regla": "Fraudes confirmados",
+      "filas": 1030,
+      "accion": "Etiqueta = 1",
+      "detalle": "183 frenados en revisión y 847 por reclamo"
+    },
+    {
+      "fuente": "etiquetas",
+      "regla": "Reclamos aún en investigación",
+      "filas": 69,
+      "accion": "Todavía no cuentan como fraude",
+      "detalle": "por eso noviembre queda fuera de la evaluación"
+    }
+  ]
+}

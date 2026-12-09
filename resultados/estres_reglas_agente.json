@@ -1,0 +1,13 @@
+{
+ "alertas_octubre": 533,
+ "fraudes": 129,
+ "fraudes_que_las_reglas_atajan": 98,
+ "valor_atajado": 0.829,
+ "fraudes_que_se_escapan": {
+  "toma_de_cuenta": 8,
+  "estafa": 23
+ },
+ "manipulaciones_atajadas": "5 de 5",
+ "falsas_alarmas": 404,
+ "falsas_alarmas_que_igual_se_retienen": 71
+}

@@ -1,0 +1,20 @@
+name: pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  de-punta-a-punta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Datos, ETL, bodega, modelo, mulas, agente y tablero
+        run: make todo
+      - name: Pruebas
+        run: make pruebas

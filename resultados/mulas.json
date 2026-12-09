@@ -1,0 +1,17 @@
+{
+  "regla": "2 pts si saca 70 % o más de lo recibido en menos de 24 h; 1 pt si le envían 2 o más personas; 1 pt si la cuenta tenía menos de 90 días al recibir; 2 pts si ya tiene reclamos. Se marca con 4 pts o más.",
+  "cuentas_que_reciben": 6401,
+  "marcadas": 81,
+  "cerradas_por_el_banco": 35,
+  "cerradas_que_la_regla_marca": 34,
+  "marcadas_que_el_banco_no_ha_cerrado": 47,
+  "dias_de_adelanto_mediana": 25.5,
+  "dias_de_adelanto_promedio": 25.2,
+  "monto_recibido_por_marcadas_millones": 245.8,
+  "solo_simulacion": {
+    "mulas_reales_que_recibieron": 69,
+    "precision_regla": 0.827,
+    "recall_regla": 0.971,
+    "recall_cierres_del_banco": 0.507
+  }
+}

@@ -1,0 +1,13 @@
+# Se regeneran con `make todo`
+datos/crudos/
+datos/cuarentena/
+bodega/
+modelo/artefactos/*.joblib
+resultados/casos.jsonl
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.venv/
+.DS_Store

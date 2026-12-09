@@ -1,0 +1,623 @@
+{
+  "parametros_gbm": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0
+  },
+  "busqueda": [
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "ap_validacion": 0.3439
+    },
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "ap_validacion": 0.6569
+    },
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "ap_validacion": 0.3854
+    },
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "ap_validacion": 0.6695
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "ap_validacion": 0.3852
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "ap_validacion": 0.667
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "ap_validacion": 0.4484
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "ap_validacion": 0.6591
+    }
+  ],
+  "ap_validacion": {
+    "reglas_actuales": 0.0179,
+    "regresion_logistica": 0.498,
+    "isolation_forest": 0.1875,
+    "gradient_boosting": 0.6695,
+    "gradient_boosting_mas_anomalia": 0.6482
+  },
+  "anomalia_suma": false,
+  "tasa_alertas_optima": 0.01,
+  "tasa_alertas_reglas": 0.00798,
+  "umbral_probabilidad": 0.01628,
+  "curva_validacion": [
+    {
+      "tasa_alertas": 0.001,
+      "transferencias": 50915,
+      "alertas": 51,
+      "alertas_por_mil": 1.0,
+      "fraudes": 163,
+      "fraudes_detectados": 46,
+      "recall": 0.2822,
+      "recall_valor": 0.2969,
+      "precision": 0.902,
+      "falsas_alarmas": 5,
+      "perdida_evitada_millones": 55.4,
+      "costo_operacion_millones": 0.3,
+      "ahorro_neto_millones": 55.0,
+      "recall_toma_de_cuenta": 0.37,
+      "recall_estafa": 0.1429
+    },
+    {
+      "tasa_alertas": 0.002,
+      "transferencias": 50915,
+      "alertas": 102,
+      "alertas_por_mil": 2.0,
+      "fraudes": 163,
+      "fraudes_detectados": 89,
+      "recall": 0.546,
+      "recall_valor": 0.5653,
+      "precision": 0.8725,
+      "falsas_alarmas": 13,
+      "perdida_evitada_millones": 103.4,
+      "costo_operacion_millones": 0.7,
+      "ahorro_neto_millones": 102.7,
+      "recall_toma_de_cuenta": 0.75,
+      "recall_estafa": 0.2222
+    },
+    {
+      "tasa_alertas": 0.0035,
+      "transferencias": 50915,
+      "alertas": 178,
+      "alertas_por_mil": 3.5,
+      "fraudes": 163,
+      "fraudes_detectados": 111,
+      "recall": 0.681,
+      "recall_valor": 0.7908,
+      "precision": 0.6236,
+      "falsas_alarmas": 67,
+      "perdida_evitada_millones": 144.2,
+      "costo_operacion_millones": 1.5,
+      "ahorro_neto_millones": 142.7,
+      "recall_toma_de_cuenta": 0.86,
+      "recall_estafa": 0.3968
+    },
+    {
+      "tasa_alertas": 0.005,
+      "transferencias": 50915,
+      "alertas": 255,
+      "alertas_por_mil": 5.01,
+      "fraudes": 163,
+      "fraudes_detectados": 120,
+      "recall": 0.7362,
+      "recall_valor": 0.8299,
+      "precision": 0.4706,
+      "falsas_alarmas": 135,
+      "perdida_evitada_millones": 147.9,
+      "costo_operacion_millones": 2.3,
+      "ahorro_neto_millones": 145.6,
+      "recall_toma_de_cuenta": 0.89,
+      "recall_estafa": 0.4921
+    },
+    {
+      "tasa_alertas": 0.0075,
+      "transferencias": 50915,
+      "alertas": 382,
+      "alertas_por_mil": 7.5,
+      "fraudes": 163,
+      "fraudes_detectados": 129,
+      "recall": 0.7914,
+      "recall_valor": 0.8686,
+      "precision": 0.3377,
+      "falsas_alarmas": 253,
+      "perdida_evitada_millones": 151.3,
+      "costo_operacion_millones": 3.8,
+      "ahorro_neto_millones": 147.4,
+      "recall_toma_de_cuenta": 0.91,
+      "recall_estafa": 0.6032
+    },
+    {
+      "tasa_alertas": 0.01,
+      "transferencias": 50915,
+      "alertas": 509,
+      "alertas_por_mil": 10.0,
+      "fraudes": 163,
+      "fraudes_detectados": 134,
+      "recall": 0.8221,
+      "recall_valor": 0.8916,
+      "precision": 0.2633,
+      "falsas_alarmas": 375,
+      "perdida_evitada_millones": 153.2,
+      "costo_operacion_millones": 5.3,
+      "ahorro_neto_millones": 147.9,
+      "recall_toma_de_cuenta": 0.91,
+      "recall_estafa": 0.6825
+    },
+    {
+      "tasa_alertas": 0.015,
+      "transferencias": 50915,
+      "alertas": 764,
+      "alertas_por_mil": 15.01,
+      "fraudes": 163,
+      "fraudes_detectados": 136,
+      "recall": 0.8344,
+      "recall_valor": 0.8993,
+      "precision": 0.178,
+      "falsas_alarmas": 628,
+      "perdida_evitada_millones": 153.9,
+      "costo_operacion_millones": 8.4,
+      "ahorro_neto_millones": 145.6,
+      "recall_toma_de_cuenta": 0.92,
+      "recall_estafa": 0.6984
+    },
+    {
+      "tasa_alertas": 0.02,
+      "transferencias": 50915,
+      "alertas": 1018,
+      "alertas_por_mil": 19.99,
+      "fraudes": 163,
+      "fraudes_detectados": 142,
+      "recall": 0.8712,
+      "recall_valor": 0.9403,
+      "precision": 0.1395,
+      "falsas_alarmas": 876,
+      "perdida_evitada_millones": 157.5,
+      "costo_operacion_millones": 11.4,
+      "ahorro_neto_millones": 146.2,
+      "recall_toma_de_cuenta": 0.93,
+      "recall_estafa": 0.7778
+    },
+    {
+      "tasa_alertas": 0.03,
+      "transferencias": 50915,
+      "alertas": 1527,
+      "alertas_por_mil": 29.99,
+      "fraudes": 163,
+      "fraudes_detectados": 150,
+      "recall": 0.9202,
+      "recall_valor": 0.9639,
+      "precision": 0.0982,
+      "falsas_alarmas": 1377,
+      "perdida_evitada_millones": 160.1,
+      "costo_operacion_millones": 17.4,
+      "ahorro_neto_millones": 142.6,
+      "recall_toma_de_cuenta": 0.96,
+      "recall_estafa": 0.8571
+    },
+    {
+      "tasa_alertas": 0.05,
+      "transferencias": 50915,
+      "alertas": 2546,
+      "alertas_por_mil": 50.0,
+      "fraudes": 163,
+      "fraudes_detectados": 155,
+      "recall": 0.9509,
+      "recall_valor": 0.9867,
+      "precision": 0.0609,
+      "falsas_alarmas": 2391,
+      "perdida_evitada_millones": 162.0,
+      "costo_operacion_millones": 29.6,
+      "ahorro_neto_millones": 132.4,
+      "recall_toma_de_cuenta": 0.96,
+      "recall_estafa": 0.9365
+    }
+  ],
+  "prueba": {
+    "ap": {
+      "reglas_actuales": 0.0105,
+      "regresion_logistica": 0.4029,
+      "isolation_forest": 0.1638,
+      "gradient_boosting": 0.593
+    },
+    "auc_gradient_boosting": 0.9853,
+    "reglas_actuales": {
+      "transferencias": 53253,
+      "alertas": 425,
+      "alertas_por_mil": 7.98,
+      "fraudes": 155,
+      "fraudes_detectados": 23,
+      "recall": 0.1484,
+      "recall_valor": 0.4357,
+      "precision": 0.0541,
+      "falsas_alarmas": 402,
+      "perdida_evitada_millones": 58.4,
+      "costo_operacion_millones": 5.0,
+      "ahorro_neto_millones": 53.5,
+      "recall_toma_de_cuenta": 0.3125,
+      "recall_estafa": 0.033
+    },
+    "modelo_misma_cola_que_reglas": {
+      "transferencias": 53253,
+      "alertas": 425,
+      "alertas_por_mil": 7.98,
+      "fraudes": 155,
+      "fraudes_detectados": 109,
+      "recall": 0.7032,
+      "recall_valor": 0.789,
+      "precision": 0.2565,
+      "falsas_alarmas": 316,
+      "perdida_evitada_millones": 94.4,
+      "costo_operacion_millones": 4.4,
+      "ahorro_neto_millones": 90.0,
+      "recall_toma_de_cuenta": 0.9375,
+      "recall_estafa": 0.5385
+    },
+    "logistica_misma_cola_que_reglas": {
+      "transferencias": 53253,
+      "alertas": 425,
+      "alertas_por_mil": 7.98,
+      "fraudes": 155,
+      "fraudes_detectados": 82,
+      "recall": 0.529,
+      "recall_valor": 0.6561,
+      "precision": 0.1929,
+      "falsas_alarmas": 343,
+      "perdida_evitada_millones": 85.6,
+      "costo_operacion_millones": 4.6,
+      "ahorro_neto_millones": 81.0,
+      "recall_toma_de_cuenta": 0.8906,
+      "recall_estafa": 0.2747
+    },
+    "modelo_cola_optima": {
+      "transferencias": 53253,
+      "alertas": 533,
+      "alertas_por_mil": 10.01,
+      "fraudes": 155,
+      "fraudes_detectados": 112,
+      "recall": 0.7226,
+      "recall_valor": 0.7927,
+      "precision": 0.2101,
+      "falsas_alarmas": 421,
+      "perdida_evitada_millones": 94.7,
+      "costo_operacion_millones": 5.7,
+      "ahorro_neto_millones": 88.9,
+      "recall_toma_de_cuenta": 0.9375,
+      "recall_estafa": 0.5714
+    },
+    "curva": [
+      {
+        "tasa_alertas": 0.001,
+        "transferencias": 53253,
+        "alertas": 53,
+        "alertas_por_mil": 1.0,
+        "fraudes": 155,
+        "fraudes_detectados": 47,
+        "recall": 0.3032,
+        "recall_valor": 0.4874,
+        "precision": 0.8868,
+        "falsas_alarmas": 6,
+        "perdida_evitada_millones": 67.3,
+        "costo_operacion_millones": 0.4,
+        "ahorro_neto_millones": 67.0,
+        "recall_toma_de_cuenta": 0.625,
+        "recall_estafa": 0.0769
+      },
+      {
+        "tasa_alertas": 0.002,
+        "transferencias": 53253,
+        "alertas": 107,
+        "alertas_por_mil": 2.01,
+        "fraudes": 155,
+        "fraudes_detectados": 82,
+        "recall": 0.529,
+        "recall_valor": 0.6595,
+        "precision": 0.7664,
+        "falsas_alarmas": 25,
+        "perdida_evitada_millones": 84.9,
+        "costo_operacion_millones": 0.8,
+        "ahorro_neto_millones": 84.1,
+        "recall_toma_de_cuenta": 0.8281,
+        "recall_estafa": 0.3187
+      },
+      {
+        "tasa_alertas": 0.0035,
+        "transferencias": 53253,
+        "alertas": 186,
+        "alertas_por_mil": 3.49,
+        "fraudes": 155,
+        "fraudes_detectados": 91,
+        "recall": 0.5871,
+        "recall_valor": 0.6945,
+        "precision": 0.4892,
+        "falsas_alarmas": 95,
+        "perdida_evitada_millones": 88.0,
+        "costo_operacion_millones": 1.7,
+        "ahorro_neto_millones": 86.3,
+        "recall_toma_de_cuenta": 0.8906,
+        "recall_estafa": 0.3736
+      },
+      {
+        "tasa_alertas": 0.005,
+        "transferencias": 53253,
+        "alertas": 266,
+        "alertas_por_mil": 5.0,
+        "fraudes": 155,
+        "fraudes_detectados": 103,
+        "recall": 0.6645,
+        "recall_valor": 0.737,
+        "precision": 0.3872,
+        "falsas_alarmas": 163,
+        "perdida_evitada_millones": 90.9,
+        "costo_operacion_millones": 2.6,
+        "ahorro_neto_millones": 88.3,
+        "recall_toma_de_cuenta": 0.9062,
+        "recall_estafa": 0.4945
+      },
+      {
+        "tasa_alertas": 0.0075,
+        "transferencias": 53253,
+        "alertas": 399,
+        "alertas_por_mil": 7.49,
+        "fraudes": 155,
+        "fraudes_detectados": 109,
+        "recall": 0.7032,
+        "recall_valor": 0.789,
+        "precision": 0.2732,
+        "falsas_alarmas": 290,
+        "perdida_evitada_millones": 94.4,
+        "costo_operacion_millones": 4.1,
+        "ahorro_neto_millones": 90.3,
+        "recall_toma_de_cuenta": 0.9375,
+        "recall_estafa": 0.5385
+      },
+      {
+        "tasa_alertas": 0.01,
+        "transferencias": 53253,
+        "alertas": 533,
+        "alertas_por_mil": 10.01,
+        "fraudes": 155,
+        "fraudes_detectados": 112,
+        "recall": 0.7226,
+        "recall_valor": 0.7927,
+        "precision": 0.2101,
+        "falsas_alarmas": 421,
+        "perdida_evitada_millones": 94.7,
+        "costo_operacion_millones": 5.7,
+        "ahorro_neto_millones": 88.9,
+        "recall_toma_de_cuenta": 0.9375,
+        "recall_estafa": 0.5714
+      },
+      {
+        "tasa_alertas": 0.015,
+        "transferencias": 53253,
+        "alertas": 799,
+        "alertas_por_mil": 15.0,
+        "fraudes": 155,
+        "fraudes_detectados": 117,
+        "recall": 0.7548,
+        "recall_valor": 0.8213,
+        "precision": 0.1464,
+        "falsas_alarmas": 682,
+        "perdida_evitada_millones": 97.1,
+        "costo_operacion_millones": 8.9,
+        "ahorro_neto_millones": 88.2,
+        "recall_toma_de_cuenta": 0.9531,
+        "recall_estafa": 0.6154
+      },
+      {
+        "tasa_alertas": 0.02,
+        "transferencias": 53253,
+        "alertas": 1065,
+        "alertas_por_mil": 20.0,
+        "fraudes": 155,
+        "fraudes_detectados": 124,
+        "recall": 0.8,
+        "recall_valor": 0.8615,
+        "precision": 0.1164,
+        "falsas_alarmas": 941,
+        "perdida_evitada_millones": 100.6,
+        "costo_operacion_millones": 12.0,
+        "ahorro_neto_millones": 88.6,
+        "recall_toma_de_cuenta": 0.9844,
+        "recall_estafa": 0.6703
+      },
+      {
+        "tasa_alertas": 0.03,
+        "transferencias": 53253,
+        "alertas": 1598,
+        "alertas_por_mil": 30.01,
+        "fraudes": 155,
+        "fraudes_detectados": 133,
+        "recall": 0.8581,
+        "recall_valor": 0.9133,
+        "precision": 0.0832,
+        "falsas_alarmas": 1465,
+        "perdida_evitada_millones": 104.2,
+        "costo_operacion_millones": 18.4,
+        "ahorro_neto_millones": 85.8,
+        "recall_toma_de_cuenta": 1.0,
+        "recall_estafa": 0.7582
+      },
+      {
+        "tasa_alertas": 0.05,
+        "transferencias": 53253,
+        "alertas": 2663,
+        "alertas_por_mil": 50.01,
+        "fraudes": 155,
+        "fraudes_detectados": 142,
+        "recall": 0.9161,
+        "recall_valor": 0.9473,
+        "precision": 0.0533,
+        "falsas_alarmas": 2521,
+        "perdida_evitada_millones": 106.3,
+        "costo_operacion_millones": 31.1,
+        "ahorro_neto_millones": 75.2,
+        "recall_toma_de_cuenta": 1.0,
+        "recall_estafa": 0.8571
+      }
+    ],
+    "modelo_cola_optima_intervencion_estafa": {
+      "transferencias": 53253,
+      "alertas": 533,
+      "alertas_por_mil": 10.01,
+      "fraudes": 155,
+      "fraudes_detectados": 112,
+      "recall": 0.7226,
+      "recall_valor": 0.7927,
+      "precision": 0.2101,
+      "falsas_alarmas": 421,
+      "perdida_evitada_millones": 105.8,
+      "costo_operacion_millones": 5.7,
+      "ahorro_neto_millones": 100.0,
+      "recall_toma_de_cuenta": 0.9375,
+      "recall_estafa": 0.5714
+    }
+  },
+  "madurez_etiquetas_dias": {
+    "estafa": {
+      "p50": 5.9,
+      "p75": 12.5,
+      "p90": 20.1,
+      "p95": 26.2
+    },
+    "toma_de_cuenta": {
+      "p50": 1.7,
+      "p75": 3.4,
+      "p90": 5.8,
+      "p95": 8.6
+    }
+  },
+  "fraude_por_mes": [
+    {
+      "fecha": "2026-05",
+      "transferencias": 52315,
+      "fraudes": 158,
+      "por_mil": 3.02
+    },
+    {
+      "fecha": "2026-06",
+      "transferencias": 51125,
+      "fraudes": 148,
+      "por_mil": 2.89
+    },
+    {
+      "fecha": "2026-07",
+      "transferencias": 53616,
+      "fraudes": 148,
+      "por_mil": 2.76
+    },
+    {
+      "fecha": "2026-08",
+      "transferencias": 52816,
+      "fraudes": 162,
+      "por_mil": 3.07
+    },
+    {
+      "fecha": "2026-09",
+      "transferencias": 50915,
+      "fraudes": 163,
+      "por_mil": 3.2
+    },
+    {
+      "fecha": "2026-10",
+      "transferencias": 53253,
+      "fraudes": 155,
+      "por_mil": 2.91
+    },
+    {
+      "fecha": "2026-11",
+      "transferencias": 49720,
+      "fraudes": 96,
+      "por_mil": 1.93
+    }
+  ],
+  "importancia_variables": [
+    {
+      "variable": "reclamos_previos_destino",
+      "caida_ap": 0.2304
+    },
+    {
+      "variable": "remitentes_destino_7d",
+      "caida_ap": 0.16
+    },
+    {
+      "variable": "dias_llave_destino",
+      "caida_ap": 0.152
+    },
+    {
+      "variable": "horas_uso_dispositivo",
+      "caida_ap": 0.1202
+    },
+    {
+      "variable": "destino_interno",
+      "caida_ap": 0.0885
+    },
+    {
+      "variable": "beneficiario_nuevo",
+      "caida_ap": 0.0438
+    },
+    {
+      "variable": "hora",
+      "caida_ap": 0.0412
+    },
+    {
+      "variable": "pct_saldo",
+      "caida_ap": 0.0402
+    },
+    {
+      "variable": "transf_90d_previas",
+      "caida_ap": 0.0381
+    },
+    {
+      "variable": "transf_1h_previas",
+      "caida_ap": 0.0319
+    },
+    {
+      "variable": "llave_correo",
+      "caida_ap": 0.0166
+    },
+    {
+      "variable": "dias_cliente",
+      "caida_ap": 0.015
+    }
+  ],
+  "muestras": {
+    "entrenamiento": [
+      157557,
+      458
+    ],
+    "validacion": [
+      50915,
+      163
+    ],
+    "prueba": [
+      53253,
+      155
+    ]
+  }
+}

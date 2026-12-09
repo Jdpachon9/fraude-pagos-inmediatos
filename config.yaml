@@ -1,0 +1,37 @@
+# Parámetros del proyecto. Todo lo que cambia una cifra del análisis vive aquí.
+proyecto: fraude-pagos-inmediatos
+entidad: Banco Ejemplo (entidad ficticia)
+semilla: 20261203
+
+periodo:
+  desde: "2026-05-01"
+  hasta: "2026-11-30"          # último día con transferencias y reclamos
+
+volumen:
+  clientes: 10000
+  transferencias_mes_promedio: 6
+  incidentes_toma_de_cuenta: 260
+  incidentes_estafa: 420
+  llaves_mula_externas: 450
+  cuentas_mula_internas: 80
+  comercios: 200
+
+modelo:
+  calentamiento: ["2026-05-01", "2026-05-31"]   # solo historia: sin él, todo beneficiario parecería "nuevo" en mayo
+  entrenamiento: ["2026-06-01", "2026-08-31"]
+  validacion:    ["2026-09-01", "2026-09-30"]   # elige hiperparámetros y umbral
+  prueba:        ["2026-10-01", "2026-10-31"]   # se mira una sola vez, al final
+  # noviembre queda por fuera: muchos fraudes todavía no se han reclamado (etiquetas inmaduras)
+
+operacion:
+  costo_revision_alerta: 6000           # 8 minutos de un analista (salario más carga prestacional), COP
+  costo_friccion_falsa_alarma: 6000     # cliente legítimo retenido: llamada, molestia, riesgo de fuga, COP
+  exito_bloqueo:                        # si se retiene y se llama, ¿cuántas veces se evita la pérdida?
+    toma_de_cuenta: 0.92                #   el titular no reconoce la operación: se frena casi siempre
+    estafa: 0.40                        #   la víctima, convencida, suele confirmar que quiere enviar
+  dias_investigacion_reclamo: 12        # un reclamo queda "en investigación" estos días antes de confirmarse
+
+agente:
+  modelo_ia: gemini-3.5-flash-lite      # se cambia con la variable de entorno MODELO
+  probabilidad_muy_alta: 0.30           # fijado en validación: en septiembre 147 de 148 alertas por encima eran fraude
+  monto_grande: 5000000                 # por encima, ninguna alerta se libera sin un analista

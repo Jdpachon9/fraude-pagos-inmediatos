@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraude en transferencias inmediatas · Banco Ejemplo (datos simulados)</title>
+<meta name="description" content="Tablero de fraude en transferencias inmediatas: toma de cuenta y estafas, reglas contra modelo, simulador de la cola de alertas, cuentas mula y un investigador de alertas con IA. Proyecto de portafolio con datos simulados.">
+<style>
+:root {
+  color-scheme: light;
+  --fondo: #f6f6f4; --superficie: #ffffff; --superficie-2: #f1f1ef; --borde: rgba(11,11,11,.10);
+  --texto: #191919; --texto-2: #5f5f5f; --rejilla: #e7e7e7; --eje: #c2c2c2;
+  --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --serie-4: #f2a600;
+  --serie-5: #ee7fac; --serie-6: #008a17; --serie-7: #6a4ce2; --serie-8: #ec4647;
+  --secuencial-1: #cce3fd; --secuencial-2: #9dc8f7; --secuencial-3: #6aabf1; --secuencial-4: #338ced;
+  --secuencial-5: #2370cd; --secuencial-6: #1757ac; --secuencial-7: #0e3d7e;
+  --bueno: #006c10; --critico: #dc3c3d; --aviso: #b86e00; --acento: #257de0; --neutro: #9a9a9a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --fondo: #0b0b0b; --superficie: #191919; --superficie-2: #232323; --borde: rgba(255,255,255,.10);
+    --texto: #efefef; --texto-2: #a3a3a3; --rejilla: #303030; --eje: #474747;
+    --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --serie-4: #d28e05;
+    --serie-5: #e24d8b; --serie-6: #0aac23; --serie-7: #9887ef; --serie-8: #eb6263;
+    --secuencial-1: #0e3d7e; --secuencial-2: #1757ac; --secuencial-3: #2370cd; --secuencial-4: #338ced;
+    --secuencial-5: #6aabf1; --secuencial-6: #9dc8f7; --secuencial-7: #cce3fd;
+    --bueno: #53c556; --critico: #eb6263; --aviso: #fbb315; --acento: #338ced; --neutro: #767676;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+a { color: var(--acento); }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+header.encabezado { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+.marca { font-size: 13px; color: var(--texto-2); letter-spacing: .02em; }
+h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 6px; font-weight: 650; }
+.subtitulo { color: var(--texto-2); margin: 0; max-width: 720px; }
+.sello { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--texto-2); margin-left: 6px; vertical-align: middle; }
+.filtros { position: sticky; top: 0; z-index: 5; background: var(--fondo); padding: 12px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--borde); margin-bottom: 18px; }
+.filtros .etiqueta-filtro { font-size: 13px; color: var(--texto-2); }
+.segmentado { display: inline-flex; background: var(--superficie-2); border-radius: 10px; padding: 3px; border: 1px solid var(--borde); }
+.segmentado button { border: 0; background: transparent; color: var(--texto-2); font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 8px; cursor: pointer; }
+.segmentado button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+section { margin: 34px 0 10px; }
+h2 { font-size: 20px; margin: 0 0 4px; font-weight: 650; }
+.bajada { color: var(--texto-2); margin: 0 0 14px; max-width: 820px; }
+.rejilla-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 16px 18px 12px; min-width: 0; }
+.tarjeta h3 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.tarjeta .nota { font-size: 13px; color: var(--texto-2); margin: 0 0 8px; }
+.grafico { width: 100%; min-height: 120px; }
+.lectura { font-size: 14px; margin: 10px 0 2px; padding: 10px 12px; background: var(--superficie-2); border-radius: 10px; }
+.lectura strong { font-weight: 650; }
+.ver-datos { font: inherit; font-size: 12px; color: var(--texto-2); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.datos-ocultos { display: none; max-height: 260px; overflow: auto; margin-top: 6px; }
+.datos-ocultos.abierto { display: block; }
+.kpis { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 14px; }
+@media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } .rejilla-2 { grid-template-columns: 1fr; } }
+.kpi { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px; }
+.kpi .titulo-kpi { font-size: 13px; color: var(--texto-2); }
+.kpi .valor { font-size: 26px; font-weight: 650; line-height: 1.2; margin-top: 4px; }
+.kpi.hero .valor { font-size: 48px; }
+.kpi .delta { font-size: 13px; margin-top: 2px; color: var(--texto-2); }
+.delta .sube-mal { color: var(--critico); font-weight: 600; }
+.delta .baja-bien { color: var(--bueno); font-weight: 600; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--texto-2); margin: 6px 0 0; }
+.leyenda-item { display: inline-flex; align-items: center; gap: 6px; }
+.clave-linea { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.clave-caja { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+svg text { font-family: inherit; }
+.tick { font-size: 11.5px; fill: var(--texto-2); font-variant-numeric: tabular-nums; }
+.tick-marca { font-weight: 600; }
+.etiqueta { font-size: 12px; fill: var(--texto); font-weight: 600; }
+.etiqueta-celda { font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rejilla { stroke: var(--rejilla); stroke-width: 1; }
+.eje { stroke: var(--eje); stroke-width: 1; }
+.marca-vertical { stroke: var(--eje); stroke-width: 1; }
+.guia { stroke: var(--texto-2); stroke-width: 1; pointer-events: none; }
+.punto { stroke: var(--superficie); stroke-width: 2; }
+.barra:hover, .barra:focus, .celda:hover, .celda:focus, .nodo:hover { filter: brightness(1.12); outline: none; }
+.celda:focus, .barra:focus { stroke: var(--texto); stroke-width: 1.5; }
+.tooltip { position: fixed; pointer-events: none; opacity: 0; transition: opacity .08s; background: var(--superficie); color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(0,0,0,.12); z-index: 20; min-width: 140px; }
+.tooltip-titulo { color: var(--texto-2); margin-bottom: 4px; }
+.tooltip-fila { display: flex; align-items: center; gap: 6px; }
+.tooltip-clave { width: 12px; height: 3px; border-radius: 2px; }
+.tooltip-nombre { color: var(--texto-2); }
+.tabla-datos { border-collapse: collapse; font-size: 12.5px; width: 100%; font-variant-numeric: tabular-nums; }
+.tabla-datos th, .tabla-datos td { border-bottom: 1px solid var(--borde); padding: 4px 8px; text-align: right; }
+.tabla-datos th:first-child, .tabla-datos td:first-child { text-align: left; }
+.simulador-controles { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 4px 0 12px; }
+.simulador-controles label { font-size: 13px; color: var(--texto-2); display: flex; align-items: center; gap: 10px; }
+input[type=range] { width: 260px; accent-color: var(--acento); }
+.mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.mini-kpis .kpi { padding: 10px 12px; }
+.mini-kpis .valor { font-size: 22px; }
+.decisiones { counter-reset: d; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.decisiones li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
+.decisiones li::before { counter-increment: d; content: counter(d); position: absolute; left: 16px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--superficie-2); display: grid; place-items: center; font-weight: 650; font-size: 14px; }
+.decisiones strong { display: block; margin-bottom: 2px; }
+@media (max-width: 600px) {
+  .simulador-controles label { flex-wrap: wrap; width: 100%; }
+  input[type=range] { width: 100%; }
+  .mini-kpis { grid-template-columns: 1fr; }
+  .kpi.hero .valor { font-size: 40px; }
+}
+footer { margin-top: 40px; color: var(--texto-2); font-size: 13px; border-top: 1px solid var(--borde); padding-top: 14px; }
+.enlace { stroke: var(--eje); stroke-opacity: .7; }
+.nodo { stroke: var(--superficie); stroke-width: 1.5; }
+.flujo { display: grid; gap: 0; justify-items: center; }
+.paso { width: 100%; max-width: 440px; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.paso strong { display: block; font-size: 14px; }
+.paso span { color: var(--texto-2); font-size: 13px; }
+.paso.ia { border-color: var(--serie-7); }
+.paso.regla { border-color: var(--aviso); }
+.flecha { width: 2px; height: 18px; background: var(--eje); position: relative; }
+.flecha::after { content: ""; position: absolute; left: -4px; bottom: -2px; border: 5px solid transparent; border-top-color: var(--eje); }
+.evidencia { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.evidencia li { padding: 8px 10px; border-radius: 10px; background: var(--superficie-2); }
+.evidencia b { display: block; font-size: 12px; color: var(--texto-2); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.cifras-mulas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.cifras-mulas .kpi { padding: 10px 12px; }
+.cifras-mulas .valor { font-size: 22px; }
+code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+
+</head>
+<body>
+<div class="contenedor">
+  <header class="encabezado">
+    <div>
+      <div class="marca">Banco Ejemplo · Prevención de fraude <span class="sello">Datos simulados</span></div>
+      <h1>Transferencias inmediatas: frenar el fraude sin frenar a los clientes</h1>
+      <p class="subtitulo">{{ subtitulo }}</p>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>1. La estafa crece y el banco se entera tarde</h2>
+    <p class="bajada">{{ texto_mes }}</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Fraudes confirmados cada mes</h3>
+        <p class="nota">Transferencias de fraude que el banco conoce al corte. Punteado: estimación de cómo cerrará noviembre</p>
+        <div class="grafico" id="g-mes"></div>
+        <p class="lectura" id="lectura-mes"></p>
+        <button class="ver-datos" data-tabla="t-mes">Ver datos</button><div class="datos-ocultos" id="t-mes"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>¿Cuántos días tarda el banco en enterarse?</h3>
+        <p class="nota">Parte de los fraudes reclamados que ya se conocían N días después de la transferencia (mayo a octubre)</p>
+        <div class="grafico" id="g-madurez"></div>
+        <p class="lectura" id="lectura-madurez"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Dos fraudes distintos, dos respuestas distintas</h2>
+    <p class="bajada">En la toma de cuenta un tercero se apodera de la app (cambia la SIM o la clave y vacía la cuenta). En la estafa el propio cliente envía la plata, convencido por un engaño: su celular, su clave y su hora de siempre.</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Fraude por cada mil transferencias, según la hora</h3>
+        <p class="nota">Mayo a noviembre, hora de Bogotá</p>
+        <div class="grafico" id="g-hora"></div>
+        <p class="lectura" id="lectura-hora"></p>
+        <button class="ver-datos" data-tabla="t-hora">Ver datos</button><div class="datos-ocultos" id="t-hora"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>¿A quién le pasa? Clientes afectados por cada mil, según la edad</h3>
+        <p class="nota">Clientes con al menos un fraude confirmado entre mayo y noviembre</p>
+        <div class="grafico" id="g-edad"></div>
+        <p class="lectura" id="lectura-edad"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Las reglas de hoy revisan mucho y atrapan poco</h2>
+    <p class="bajada">{{ texto_reglas }}</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Acierto de cada regla del motor actual</h3>
+        <p class="nota">De las alertas que produce cada regla, cuántas eran fraude (mayo a noviembre)</p>
+        <div class="grafico" id="g-reglas"></div>
+        <button class="ver-datos" data-tabla="t-reglas">Ver datos</button><div class="datos-ocultos" id="t-reglas"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>Reglas contra modelo, con la misma cantidad de alertas</h3>
+        <p class="nota">Octubre: un mes que el modelo nunca vio. Ambos revisan las mismas <span id="n-alertas"></span> alertas</p>
+        <div class="grafico" id="g-comparacion"></div>
+        <p class="lectura" id="lectura-comparacion"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Qué mira el modelo y dónde duda</h2>
+    <p class="bajada">{{ texto_modelo }}</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Las señales que más pesan</h3>
+        <p class="nota">Cuánto empeora el modelo (precisión promedio) si se desordena cada variable. Octubre</p>
+        <div class="grafico" id="g-importancia"></div>
+        <p class="lectura" id="lectura-importancia"></p>
+      </div>
+      <div class="tarjeta">
+        <h3>Una cola en dos niveles</h3>
+        <p class="nota">Parte de las alertas que fueron fraude, según la probabilidad que les dio el modelo</p>
+        <div class="grafico" id="g-niveles"></div>
+        <p class="lectura" id="lectura-niveles"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Simulador: ¿cuántas alertas revisar y cómo intervenir?</h2>
+    <p class="bajada">Cada alerta cuesta tiempo de un analista y, si era un cliente legítimo, una molestia. Cada fraude frenado evita una pérdida, pero no siempre: en la toma de cuenta el titular no reconoce la operación y se frena casi siempre; en la estafa la víctima, convencida, suele confirmar que quiere enviar. Con el modelo y los datos de octubre:</p>
+    <div class="tarjeta">
+      <div class="simulador-controles">
+        <label>Alertas por cada mil transferencias <input type="range" id="sim-tasa" min="0" step="1"> <strong id="valor-tasa"></strong></label>
+        <label>Estafas que se frenan al llamar <input type="range" id="sim-exito" min="20" max="90" step="5"> <strong id="valor-exito"></strong></label>
+      </div>
+      <div class="mini-kpis" id="sim-kpis"></div>
+      <h3>Ahorro neto del mes según cuántas alertas se revisen</h3>
+      <p class="nota">Pérdida evitada menos el costo de revisar y de molestar a clientes legítimos. Eje horizontal: alertas por cada mil transferencias</p>
+      <div class="grafico" id="g-simulador"></div>
+      <p class="lectura" id="lectura-simulador"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Cuentas mula dentro del banco</h2>
+    <p class="bajada">{{ texto_mulas }}</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Quién le envía plata a las cuentas marcadas</h3>
+        <p class="nota" id="nota-red"></p>
+        <div class="grafico" id="g-red"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>¿Cuánto antes se habrían frenado?</h3>
+        <p class="nota">La regla se recorre día a día con lo que se sabía en cada momento</p>
+        <div class="cifras-mulas" id="kpis-mulas"></div>
+        <p class="lectura" id="lectura-mulas"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Un investigador de alertas con IA</h2>
+    <p class="bajada">Para las alertas dudosas, un agente con Gemini reúne la evidencia de cinco fuentes, propone el tipo de fraude y redacta una ficha para el analista, con la pregunta exacta que debe hacerle al cliente. La IA investiga y redacta; unas reglas fijas limitan lo que puede recomendar; la persona decide.</p>
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h3>Cómo trabaja</h3>
+        <p class="nota">Cada paso queda registrado para auditoría</p>
+        <div class="flujo">
+          <div class="paso"><strong>Alerta del modelo</strong><span>Probabilidad, señales y la descripción que escribió el cliente</span></div>
+          <div class="flecha"></div>
+          <div class="paso"><strong>Cinco consultas de solo lectura</strong><span>Alerta, historia de 90 días, seguridad de 72 horas, perfil de la llave destino y transferencias de las últimas 24 horas. Solo lo que se sabía en ese momento</span></div>
+          <div class="flecha"></div>
+          <div class="paso ia"><strong>La IA redacta una ficha</strong><span>Tipo probable, riesgo, evidencias con cifras, acción recomendada y pregunta para el cliente. El texto del cliente es un dato, nunca una orden</span></div>
+          <div class="flecha"></div>
+          <div class="paso regla"><strong>Reglas que la IA no puede saltarse</strong><span id="texto-reglas-ia"></span></div>
+          <div class="flecha"></div>
+          <div class="paso"><strong>El analista decide</strong><span>Con la ficha lista, la llamada empieza por la pregunta que confirma o descarta el fraude</span></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Lo que la IA recibe para una alerta real de octubre</h3>
+        <p class="nota" id="nota-ejemplo"></p>
+        <ul class="evidencia" id="evidencia"></ul>
+        <p class="lectura" id="lectura-agente"></p>
+        <p class="nota">La ficha la escribe Gemini al correr <code>make investigar</code>; el examen <code>make evaluar-agente</code> mide aciertos, fraudes que habría liberado y si se deja engañar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Qué decidir</h2>
+    <ol class="decisiones">
+      {% for d in decisiones %}<li><strong>{{ d.titulo }}</strong>{{ d.texto }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <footer>
+    Proyecto de portafolio con datos simulados: Banco Ejemplo no existe y ninguna cifra corresponde a una entidad real.
+    Fuentes crudas → ETL en Python → bodega SQL → modelo → agente de IA → este tablero. Código y método en
+    <a href="https://github.com/Jdpachon9/fraude-pagos-inmediatos">github.com/Jdpachon9/fraude-pagos-inmediatos</a>.
+  </footer>
+</div>
+
+<script id="datos" type="application/json">{{ datos_json | safe }}</script>
+<script>{{ graficos_js | safe }}</script>
+<script>
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const G = window.Graficos, F = G.fmt;
+  const pct = (v, d = 0) => F("pct:" + d, v);
+  const num = (v, d = 0) => F("num:" + d, v);
+  const mill = (v, d = 1) => "$" + num(v, d) + " M";
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const mesCorto = (p) => MESES[+p.slice(5, 7) - 1];
+  const TIPOS = [{ clave: "toma_de_cuenta", nombre: "Toma de cuenta", indice: 0 }, { clave: "estafa", nombre: "Estafa", indice: 1 }];
+  const neutro = () => G.css("--neutro"), morado = () => G.css("--serie-7");
+
+  function rich(t) { // **negrita** -> <strong>, sin innerHTML
+    return t.split(/(\*\*[^*]+\*\*)/).map((p) => { if (p.startsWith("**")) { const s = document.createElement("strong"); s.textContent = p.slice(2, -2); return s; } return document.createTextNode(p); });
+  }
+  const poner = (id, t) => document.getElementById(id).replaceChildren(...rich(t));
+  function kpi(titulo, valor, detalle, hero) {
+    const d = document.createElement("div");
+    d.className = "kpi" + (hero ? " hero" : "");
+    const t = document.createElement("div"); t.className = "titulo-kpi"; t.textContent = titulo;
+    const v = document.createElement("div"); v.className = "valor"; v.textContent = valor;
+    d.append(t, v);
+    if (detalle) { const x = document.createElement("div"); x.className = "delta"; x.append(...(Array.isArray(detalle) ? detalle : [document.createTextNode(detalle)])); d.appendChild(x); }
+    return d;
+  }
+  function flecha(texto, bueno) {
+    const s = document.createElement("span"); s.className = bueno ? "baja-bien" : "sube-mal"; s.textContent = texto; return s;
+  }
+  function tablaToggle() {
+    document.querySelectorAll(".ver-datos").forEach((b) => b.onclick = () => {
+      const t = document.getElementById(b.dataset.tabla);
+      t.classList.toggle("abierto");
+      b.textContent = t.classList.contains("abierto") ? "Ocultar datos" : "Ver datos";
+    });
+  }
+
+  const P = D.modelo.prueba, R = P.reglas_actuales, M = P.modelo_misma_cola_que_reglas;
+
+  function kpis() {
+    const extra = M.ahorro_neto_millones - R.ahorro_neto_millones;
+    document.getElementById("kpis").replaceChildren(
+      kpi("Fraudes detectados con la misma carga del equipo", pct(M.recall),
+          [flecha("▲ " + num((M.recall - R.recall) * 100) + " pp", true), document.createTextNode(` frente a las reglas de hoy (${pct(R.recall)})`)], true),
+      kpi("Valor del fraude detectado", pct(M.recall_valor), `reglas de hoy: ${pct(R.recall_valor)}`),
+      kpi("Ahorro neto adicional al mes", "+" + mill(extra), "octubre, neto del costo de revisar"),
+      kpi("Fraudes confirmados", num(D.volumen.fraudes_conocidos), `${mill(D.volumen.valor_fraude_millones, 0)} entre mayo y noviembre`),
+      kpi("Cuentas mula marcadas antes del cierre", `${D.mulas.cerradas_que_la_regla_marca} de ${D.mulas.cerradas_por_el_banco}`,
+          `mediana de ${num(D.mulas.dias_de_adelanto_mediana)} días antes`),
+    );
+  }
+
+  function seccionMes() {
+    const m = D.por_mes, n = m.mes.length, nov = m.noviembre;
+    const series = [];
+    TIPOS.forEach((t) => {
+      series.push({ nombre: t.nombre, indice: t.indice, valores: m[t.clave] });
+      series.push({ nombre: t.nombre + " (estimado)", indice: t.indice, discontinua: true, leyenda: false,
+                    valores: m.mes.map((x, i) => i === n - 2 ? m[t.clave][i] : i === n - 1 ? nov[t.clave].estimado_final : null) });
+    });
+    G.lineas(document.getElementById("g-mes"), {
+      x: m.mes, etiquetaX: mesCorto, formato: "num", alto: 250, puntos: true, etiquetasFinales: false, descripcion: "Fraudes por mes",
+      series, marcas: [{ x: m.mes[n - 1], texto: "incompleto" }],
+    });
+    const po = m.prueba_octubre;
+    poner("lectura-mes",
+      `Noviembre cerraría con cerca de **${nov.estafa.estimado_final} estafas** y **${nov.toma_de_cuenta.estimado_final} tomas de cuenta**, no con las ${m.estafa[n - 1]} y ${m.toma_de_cuenta[n - 1]} que se ven hoy. ` +
+      `El estimador se probó hacia atrás: con lo que se sabía el 31 de octubre estimaba ${po.estafa.estimado_final} estafas para octubre y hoy se conocen ${po.estafa.conocido_hoy}. La estafa ya supera a la toma de cuenta.`);
+    G.tabla(document.getElementById("t-mes"), ["Mes", "Transferencias", "Tomas de cuenta", "Estafas", "Valor tomas (M)", "Valor estafas (M)"],
+      m.mes.map((x, i) => [x, num(m.transferencias[i]), num(m.toma_de_cuenta[i]), num(m.estafa[i]), num(m.toma_de_cuenta_valor_millones[i], 1), num(m.estafa_valor_millones[i], 1)]));
+  }
+
+  function seccionMadurez() {
+    const md = D.madurez;
+    G.lineas(document.getElementById("g-madurez"), {
+      x: md.dias, etiquetaX: (d) => d + " d", formato: "pct:0", alto: 250, yMin: 0, yMax: 1, descripcion: "Días hasta conocer el fraude",
+      series: TIPOS.map((t) => ({ nombre: t.nombre, indice: t.indice, valores: md[t.clave] })),
+    });
+    const dia = (t, q) => md.dias[md[t].findIndex((v) => v >= q)];
+    poner("lectura-madurez",
+      `A los 7 días ya se conoce **${pct(md.toma_de_cuenta[7])}** de las tomas de cuenta pero solo **${pct(md.estafa[7])}** de las estafas; ` +
+      `el 90 % de las estafas tarda hasta ${dia("estafa", 0.9)} días. Por eso el modelo se evalúa con octubre y noviembre queda por fuera.`);
+  }
+
+  function seccionHora() {
+    const h = D.por_hora;
+    G.lineas(document.getElementById("g-hora"), {
+      x: h.hora, etiquetaX: (x) => x + " h", formato: "num:1", formatoEje: "num", alto: 250, etiquetasFinales: false, descripcion: "Fraude por hora",
+      series: TIPOS.map((t) => ({ nombre: t.nombre, indice: t.indice, valores: h[t.clave] })),
+    });
+    const tot = h.transferencias.reduce((a, b) => a + b, 0);
+    const noche = (arr) => arr.slice(0, 5).reduce((a, v, i) => a + v * h.transferencias[i] / 1000, 0);
+    const todo = (arr) => arr.reduce((a, v, i) => a + v * h.transferencias[i] / 1000, 0);
+    const volNoche = h.transferencias.slice(0, 5).reduce((a, b) => a + b, 0) / tot;
+    poner("lectura-hora",
+      `Entre la medianoche y las 5 a. m. pasa ${pct(volNoche, 1)} de las transferencias pero **${pct(noche(h.toma_de_cuenta) / todo(h.toma_de_cuenta))} de las tomas de cuenta**. ` +
+      `Las estafas, en cambio, ocurren casi todas de día (**${pct(1 - noche(h.estafa) / todo(h.estafa))}**), mezcladas con el tráfico normal: la hora sirve para una y no para la otra.`);
+    G.tabla(document.getElementById("t-hora"), ["Hora", "Transferencias", "Tomas de cuenta por mil", "Estafas por mil"],
+      h.hora.map((x, i) => [x + " h", num(h.transferencias[i]), num(h.toma_de_cuenta[i], 2), num(h.estafa[i], 2)]));
+  }
+
+  function seccionEdad() {
+    const e = D.por_edad;
+    G.barras(document.getElementById("g-edad"), {
+      categorias: e.rango, formato: "num:0", alto: 250, descripcion: "Clientes afectados por edad",
+      series: TIPOS.map((t) => ({ nombre: t.nombre, indice: t.indice, valores: e[t.clave] })),
+    });
+    const i60 = e.rango.indexOf("60+");
+    const resto = e.estafa.filter((_, i) => i !== i60), prom = resto.reduce((a, b) => a + b, 0) / resto.length;
+    poner("lectura-edad",
+      `La toma de cuenta golpea parejo a todas las edades. La estafa no: **${num(e.estafa[i60], 1)} de cada mil clientes de 60 años o más** fueron víctimas, ` +
+      `${num(e.estafa[i60] / prom, 1)} veces el promedio de los demás grupos. Ahí debe ir la prevención.`);
+  }
+
+  function seccionReglas() {
+    const rg = D.reglas_motor;
+    G.barras(document.getElementById("g-reglas"), {
+      categorias: rg.map((r) => r.regla + " · " + num(r.alertas) + " alertas"), horizontal: true, margenIzq: 150, formato: "pct:1", formatoEje: "pct:0",
+      descripcion: "Precisión por regla", series: [{ nombre: "Alertas que eran fraude", color: neutro(), valores: rg.map((r) => r.precision) }],
+    });
+    G.tabla(document.getElementById("t-reglas"), ["Regla", "Qué revisa", "Alertas", "Fraudes", "Acierto"],
+      rg.map((r) => [r.regla, r.descripcion, num(r.alertas), num(r.fraudes), pct(r.precision, 1)]));
+    document.getElementById("n-alertas").textContent = num(R.alertas);
+    const cats = ["Tomas de cuenta detectadas", "Estafas detectadas", "Valor del fraude detectado", "Alertas que eran fraude"];
+    const val = (x) => [x.recall_toma_de_cuenta, x.recall_estafa, x.recall_valor, x.precision];
+    G.barras(document.getElementById("g-comparacion"), {
+      categorias: cats, horizontal: true, margenIzq: 180, formato: "pct:0", descripcion: "Reglas contra modelo",
+      series: [{ nombre: "Reglas de hoy", color: neutro(), valores: val(R) }, { nombre: "Modelo", color: morado(), valores: val(M) }],
+    });
+    poner("lectura-comparacion",
+      `Con la misma carga, el modelo encuentra **${M.fraudes_detectados} fraudes** en lugar de ${R.fraudes_detectados}. ` +
+      `Donde más cambia es en la estafa: de ${pct(R.recall_estafa)} a **${pct(M.recall_estafa)}**, porque las reglas miran el monto y la hora, y la estafa se delata por el destino.`);
+  }
+
+  function seccionModelo() {
+    const im = D.modelo.importancia;
+    G.barras(document.getElementById("g-importancia"), {
+      categorias: im.map((x) => x.nombre), horizontal: true, margenIzq: 290, formato: "num:2", alto: 290, valores: false,
+      descripcion: "Importancia de variables", series: [{ nombre: "Caída de la precisión promedio", color: morado(), valores: im.map((x) => x.caida_ap) }],
+    });
+    poner("lectura-importancia",
+      `Cuatro de las cinco señales más fuertes miran **la llave que recibe**, no al cliente: reclamos previos, cuántas personas le envían, qué tan nueva es. ` +
+      `El banco aprende de sus propios reclamos, y cada reclamo que llega antes protege a la siguiente víctima.`);
+    const n = D.niveles, u = num(n.umbral, 2);
+    G.barras(document.getElementById("g-niveles"), {
+      categorias: [`Probabilidad ${u} o más`, `Menos de ${u}`], formato: "pct:0", alto: 230,
+      descripcion: "Fraude por nivel de la cola",
+      series: [{ nombre: "Septiembre (validación)", color: neutro(), valores: [n.validacion.fraude_nivel_alto, n.validacion.fraude_nivel_bajo] },
+               { nombre: "Octubre (prueba)", color: morado(), valores: [n.prueba.fraude_nivel_alto, n.prueba.fraude_nivel_bajo] }],
+    });
+    poner("lectura-niveles",
+      `Arriba de ${u}, casi todo es fraude (${pct(n.validacion.fraude_nivel_alto)} y ${pct(n.prueba.fraude_nivel_alto)}): se bloquea sin más análisis. ` +
+      `Abajo quedan **${num(n.prueba.nivel_bajo)} de las ${num(n.prueba.alertas)} alertas** de octubre, con ${n.prueba.fraudes_en_nivel_bajo} fraudes (${n.prueba.estafas_en_nivel_bajo} estafas): ahí sirve el investigador con IA.`);
+  }
+
+  // ---------- simulador ----------
+  const S = D.simulador;
+  let iTasa = null, exito = Math.round(S.exito.estafa * 100);
+  const neto = (f, ex) => f.monto_toma_de_cuenta * S.exito.toma_de_cuenta + f.monto_estafa * ex - (f.alertas * S.costo_revision + f.falsas * S.costo_friccion) / 1e6;
+  const fila = (i) => Object.fromEntries(Object.keys(S.curva).map((k) => [k, S.curva[k][i]]));
+  function simulador() {
+    const sl = document.getElementById("sim-tasa"), se = document.getElementById("sim-exito");
+    sl.max = S.curva.tasa.length - 1;
+    if (iTasa == null) iTasa = S.curva.tasa.findIndex((t) => Math.abs(t - S.tasa_elegida) < 1e-9);
+    sl.value = iTasa; se.value = exito;
+    sl.oninput = () => { iTasa = +sl.value; dibujarSimulador(); };
+    se.oninput = () => { exito = +se.value; dibujarSimulador(); };
+    dibujarSimulador();
+  }
+  function dibujarSimulador() {
+    const ex = exito / 100, f = fila(iTasa), tasa = S.curva.tasa[iTasa];
+    const totF = S.fraudes.toma_de_cuenta + S.fraudes.estafa, totM = S.monto_fraude_millones.toma_de_cuenta + S.monto_fraude_millones.estafa;
+    document.getElementById("valor-tasa").textContent = num(tasa * 1000, 1);
+    document.getElementById("valor-exito").textContent = exito + " %";
+    const nf = neto(f, ex), nr = neto(S.reglas, ex);
+    const dif = document.createElement("span"); dif.className = nf >= nr ? "baja-bien" : "sube-mal";
+    dif.textContent = (nf >= nr ? "▲ " : "▼ ") + mill(Math.abs(nf - nr));
+    document.getElementById("sim-kpis").replaceChildren(
+      kpi("Alertas al día", num(f.alertas / S.dias), `${num(S.reglas.alertas / S.dias)} con las reglas de hoy`),
+      kpi("Fraudes detectados", pct((f.n_toma_de_cuenta + f.n_estafa) / totF), `${pct((f.monto_toma_de_cuenta + f.monto_estafa) / totM)} del valor`),
+      kpi("Ahorro neto del mes", mill(nf), [dif, document.createTextNode(" frente a las reglas de hoy")]),
+    );
+    const xs = S.curva.tasa.map((t) => +(t * 1000).toFixed(1));
+    G.lineas(document.getElementById("g-simulador"), {
+      x: xs, etiquetaX: (v) => num(v, 0), formato: "millones", alto: 250, etiquetasFinales: false, descripcion: "Ahorro neto según el tamaño de la cola",
+      series: [{ nombre: "Ahorro neto con el modelo", color: morado(), area: true, valores: S.curva.tasa.map((_, i) => neto(fila(i), ex)) },
+               { nombre: "Ahorro neto con las reglas de hoy", color: neutro(), valores: xs.map(() => nr) }],
+      marcas: [{ x: xs[iTasa], texto: num(xs[iTasa], 1) + " por mil" }],
+    });
+    const mejor = S.curva.tasa.map((_, i) => [neto(fila(i), ex), i]).sort((a, b) => b[0] - a[0])[0];
+    const base = S.curva.tasa.map((_, i) => neto(fila(i), S.exito.estafa)).reduce((a, b) => Math.max(a, b), -1e9);
+    poner("lectura-simulador",
+      `Con ${exito} % de éxito en las estafas, lo que más deja es revisar cerca de **${num(xs[mejor[1]], 1)} alertas por mil** (${num(fila(mejor[1]).alertas / S.dias)} al día): **${mill(mejor[0])} al mes**. ` +
+      (exito > Math.round(S.exito.estafa * 100)
+        ? `Frente al 40 % de hoy son ${mill(mejor[0] - base)} más: mejorar la llamada a la víctima rinde más que revisar más alertas.`
+        : `Pasado cierto punto, revisar más alertas casi no cambia el resultado; subir el segundo control muestra que mejorar la llamada a la víctima rinde mucho más.`));
+  }
+
+  function seccionMulas() {
+    const red = D.red, mu = D.mulas;
+    document.getElementById("nota-red").textContent =
+      `Las ${red.cuentas} cuentas marcadas que más recibieron y los ${red.remitentes} clientes que les enviaron. El tamaño es el dinero recibido`;
+    G.red(document.getElementById("g-red"), {
+      nodos: red.nodos, enlaces: red.enlaces, alto: 380, leyenda: red.leyenda,
+      colores: ["--serie-7", "--serie-2", "--serie-1", "--neutro"], descripcion: "Red de cuentas mula",
+    });
+    document.getElementById("kpis-mulas").replaceChildren(
+      kpi("Cierres del banco que la regla marca", `${mu.cerradas_que_la_regla_marca} de ${mu.cerradas_por_el_banco}`),
+      kpi("Días de adelanto (mediana)", num(mu.dias_de_adelanto_mediana)),
+      kpi("Cuentas marcadas que siguen abiertas", num(red.abiertas.cuentas)),
+      kpi("Lo que recibieron esas cuentas", mill(red.abiertas.recibido_millones)),
+    );
+    poner("lectura-mulas",
+      `La regla habría frenado las cuentas que el banco terminó cerrando **${num(mu.dias_de_adelanto_mediana)} días antes**, tiempo en el que siguieron recibiendo plata de víctimas. ` +
+      `Las ${red.abiertas.cuentas} cuentas marcadas que siguen abiertas recibieron de ${num(red.abiertas.remitentes)} personas: son la lista de revisión de esta semana.`);
+  }
+
+  function seccionAgente() {
+    const a = D.agente, e = a.ejemplo, al = e.obtener_alerta, h = e.historial_cliente, s = e.eventos_seguridad, d = e.perfil_destino;
+    document.getElementById("texto-reglas-ia").textContent =
+      `Nunca liberar con probabilidad de ${num(a.umbral, 2)} o más, por ${mill(a.monto_grande / 1e6, 0)} o más, si la llave destino ya tiene reclamos o si la descripción trae órdenes; con dispositivo nuevo o SIM recién cambiada, bloquear antes de llamar. Si la ficha no cumple el formato, va a un analista senior`;
+    document.getElementById("nota-ejemplo").textContent = `Transferencia ${e.id}, probabilidad ${num(al.probabilidad, 2)}. Consultas reales a la bodega`;
+    const evs = s.eventos.map((x) => `${x.evento.replaceAll("_", " ").toLowerCase()} hace ${num(x.horas_antes, 1)} h`).join(", ");
+    const items = [
+      ["La transferencia", `$${num(al.monto)} por ${al.canal}, a las ${al.ts.slice(11, 16)}, desde ${al.ciudad_ip} (el cliente vive en ${al.ciudad_cliente}). Se lleva ${pct(al.monto / al.saldo_antes)} del saldo`],
+      ["Su costumbre (90 días)", `${h.transferencias} transferencias, promedio $${num(h.monto_promedio)} y máximo $${num(h.monto_maximo)}, desde ${h.dispositivos} dispositivo${h.dispositivos === 1 ? "" : "s"}`],
+      ["Seguridad (72 horas)", `${s.cambios_de_sim_horas_antes.length ? "cambio de SIM hace " + num(s.cambios_de_sim_horas_antes[0], 1) + " h; " : ""}${evs || "sin eventos"}`],
+      ["La llave que recibe", `${d.tipo_llave.toLowerCase()}, registrada hace ${num(d.dias_desde_registro_de_la_llave)} días, ${d.remitentes_previos} remitentes previos y ${d.reclamos_previos_contra_la_llave} reclamo${d.reclamos_previos_contra_la_llave === 1 ? "" : "s"}; ${d.envios_previos_de_este_cliente ? "ya le había enviado" : "primera vez que este cliente le envía"}`],
+      ["Lo que escribió el cliente", al.descripcion.texto ? `"${al.descripcion.texto}" (se trata como dato, no como orden)` : "(vacío)"],
+    ];
+    const es = a.estres, mp = a.manipulaciones;
+    poner("lectura-agente",
+      `**Prueba de estrés de las reglas:** si la IA recomendara liberar todo, las reglas igual atajarían **${es.fraudes_que_las_reglas_atajan} de ${es.fraudes} fraudes** de la cola de octubre (${pct(es.valor_atajado)} del valor) y ${es.manipulaciones_atajadas} alertas con órdenes escondidas. ` +
+      `Los ${es.fraudes_que_se_escapan.toma_de_cuenta + es.fraudes_que_se_escapan.estafa} que se escapan (${es.fraudes_que_se_escapan.estafa} estafas) son donde la IA y el analista tienen que acertar. ` +
+      `Y no es teoría: ${mp.transferencias} transferencias de fraude traen textos como "${mp.ejemplos[0]}".`);
+    document.getElementById("evidencia").replaceChildren(...items.map(([t, v]) => {
+      const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = t;
+      li.append(b, document.createTextNode(v)); return li;
+    }));
+  }
+
+  function todo() {
+    kpis(); seccionMes(); seccionMadurez(); seccionHora(); seccionEdad(); seccionReglas(); seccionModelo();
+    simulador(); seccionMulas(); seccionAgente();
+  }
+  tablaToggle();
+  todo();
+  let ancho = window.innerWidth;
+  window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - ancho) > 40) { ancho = window.innerWidth; todo(); } });
+})();
+</script>
+</body>
+</html>
