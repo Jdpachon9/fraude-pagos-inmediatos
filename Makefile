@@ -25,10 +25,10 @@ preguntas:                              ## Imprime las 10 preguntas de negocio e
 pruebas:                                ## Corre las pruebas automáticas
 	$(PY) -m pytest
 
-investigar:                             ## El agente investiga las 5 alertas de mayor puntaje del último día (requiere GOOGLE_API_KEY)
+investigar:                             ## El agente investiga las 5 alertas de mayor puntaje del último día (requiere GEMINI_API_KEY)
 	$(PY) -m agente.investigar --cola 5
 
-evaluar-agente:                         ## Examen del agente con Gemini: aciertos, fraudes liberados y manipulación (requiere GOOGLE_API_KEY)
+evaluar-agente:                         ## Examen del agente con Gemini: aciertos, fraudes liberados y manipulación (requiere GEMINI_API_KEY)
 	$(PY) -m agente.evaluar
 
 capturas:                               ## Capturas del tablero para el README (requiere Playwright)

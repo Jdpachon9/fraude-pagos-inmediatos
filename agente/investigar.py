@@ -1,5 +1,5 @@
 """
-Investiga alertas desde la terminal. Necesita GOOGLE_API_KEY (gratis en Google AI Studio).
+Investiga alertas desde la terminal. Necesita GEMINI_API_KEY (gratis en Google AI Studio).
 
 Uso:
   python -m agente.investigar TX00123456              una alerta

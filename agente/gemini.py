@@ -31,10 +31,10 @@ class ErrorGemini(RuntimeError):
 
 
 class ClienteGemini:
-    def __init__(self, clave: str | None = None, modelo: str | None = None, timeout: int = 60, reintentos: int = 4):
-        self.clave = clave or os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    def __init__(self, clave: str | None = None, modelo: str | None = None, timeout: int = 60, reintentos: int = 6):
+        self.clave = clave or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not self.clave:
-            raise ErrorGemini("Falta la clave: define GOOGLE_API_KEY (se consigue gratis en Google AI Studio).")
+            raise ErrorGemini("Falta la clave: define GEMINI_API_KEY (se consigue gratis en Google AI Studio).")
         self.modelo = modelo or os.environ.get("MODELO", MODELO_POR_DEFECTO)
         self.timeout, self.reintentos = timeout, reintentos
         self.tokens = {"entrada": 0, "salida": 0, "llamadas": 0}
@@ -49,7 +49,7 @@ class ClienteGemini:
             r = requests.post(URL.format(modelo=self.modelo), json=cuerpo, timeout=self.timeout,
                               headers={"x-goog-api-key": self.clave, "Content-Type": "application/json"})
             if r.status_code in (429, 500, 503) and intento < self.reintentos:
-                time.sleep(2 ** intento * 2)
+                time.sleep(min(60, 2 ** intento * 4))
                 continue
             if r.status_code != 200:
                 raise ErrorGemini(f"Gemini respondió {r.status_code}: {r.text[:300]}")

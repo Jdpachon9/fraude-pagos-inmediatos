@@ -1,0 +1,44 @@
+name: Examen del agente con Gemini
+
+# Se lanza a mano desde la pestaña Actions. Necesita el secreto GEMINI_API_KEY (Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      por_tipo:
+        description: "Alertas de octubre por cada tipo (toma de cuenta, estafa y legítima)"
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  examen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Datos, ETL, bodega y modelo
+        run: make todo
+      - name: Examen con Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agente.evaluar --por-tipo ${{ inputs.por_tipo }}
+      - name: Resumen
+        run: |
+          echo '## Examen del agente con Gemini' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json; print(json.dumps(json.load(open('resultados/evaluacion_agente.json'))['resumen'], ensure_ascii=False, indent=1))" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar el resultado en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados/evaluacion_agente.json
+          git commit -m "Resultado del examen del agente con Gemini" || echo "Sin cambios"
+          git push
