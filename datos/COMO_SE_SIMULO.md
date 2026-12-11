@@ -1,10 +1,10 @@
 # Cómo se simularon los datos
 
-Todo es inventado, pero no al azar: `datos/generar_datos.py` reproduce cómo se ve el fraude en transferencias inmediatas por llave para que el análisis tenga algo real que encontrar. Esta página confiesa los mecanismos para que cualquiera pueda auditar si el análisis los encontró por buenas razones.
+Los datos son inventados, pero no al azar. `datos/generar_datos.py` imita cómo se ve el fraude en transferencias por llave, y aquí queda lo que se metió a propósito, para poder revisar si el análisis lo encontró por buenas razones.
 
 ## Lo que el banco ve y lo que no
 
-La simulación sabe qué transferencias fueron fraude, de qué tipo y qué cuentas son mulas. **El banco no**: solo se entera por dos vías, cuando una alerta de sus reglas se revisa y se frena, o cuando el cliente reclama. Esa verdad completa queda en `datos/crudos/_clave/`, que el ETL nunca lee; solo se usa para medir lo que el banco no puede medir (fraudes nunca reclamados, mulas que nadie cerró).
+La simulación sabe qué transferencias fueron fraude, de qué tipo y qué cuentas son mulas. El banco no: solo se entera por dos vías, cuando una alerta de sus reglas se revisa y se frena, o cuando el cliente reclama. Esa verdad completa queda en `datos/crudos/_clave/`, que el ETL nunca lee; solo se usa para medir lo que el banco no puede medir (fraudes nunca reclamados, mulas que nadie cerró).
 
 ## Mecanismos incluidos a propósito
 
