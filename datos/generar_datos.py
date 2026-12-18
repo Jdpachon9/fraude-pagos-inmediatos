@@ -11,7 +11,7 @@ Ocho fuentes, cada una con sus mañas, como en un banco real:
   7. Motor de reglas: alertas actuales (CSV)
   8. Investigaciones: cuentas cerradas por uso indebido (CSV)
 
-Los mecanismos de fraude (toma de cuenta, estafa, cuentas mula) están confesados en datos/COMO_SE_SIMULO.md.
+Los mecanismos de fraude (toma de cuenta, estafa, cuentas mula) están documentados en datos/COMO_SE_SIMULO.md.
 
 Uso:  python -m datos.generar_datos
 """

@@ -2,7 +2,7 @@
 
 Corte al 30 de noviembre de 2026. Banco Ejemplo es ficticio y los datos son simulados. Las cifras salen de `resultados/cifras.json` y de las consultas en `sql/`, y se regeneran con `make todo`.
 
-Lo más importante: con las mismas alertas de hoy, un modelo detecta cerca del 70 % del fraude y las reglas el 15 %. En las estafas, además, ya no basta con detectar; hay que lograr que la víctima no envíe la plata.
+Lo más importante: con las mismas alertas de hoy, un modelo detecta cerca del 70 % del fraude y las reglas el 15 %. En las estafas, además, ya no basta con detectar; hay que lograr que la víctima no realice la transferencia.
 
 ## 1. Qué está pasando
 
@@ -24,7 +24,7 @@ También se revisó la quincena, porque es común reforzar el equipo esos días.
 
 ![Reglas contra modelo](../docs/img/reglas_vs_modelo.png)
 
-De las cuatro reglas, dos aciertan bien pero cubren poco (cuatro transferencias en una hora, 90 %; celular de menos de 24 horas con $2 millones o más, 51 %). La que produce casi todo es R1, $3 millones o más a un beneficiario nuevo: 2.844 de 3.276 alertas, con 2,5 % de acierto. Mandar mucha plata a alguien nuevo casi siempre es una compra.
+De las cuatro reglas, dos aciertan bien pero cubren poco (cuatro transferencias en una hora, 90 %; celular de menos de 24 horas con $2 millones o más, 51 %). La que produce casi todo es R1, $3 millones o más a un beneficiario nuevo: 2.844 de 3.276 alertas, con 2,5 % de acierto. Enviar un monto alto a un beneficiario nuevo casi siempre corresponde a una compra legítima.
 
 ## 3. El modelo
 
@@ -44,7 +44,7 @@ La primera simulación salió demasiado fácil (el modelo detectaba el 98 %). Se
 
 ![Lo que mira el modelo y la cola en dos niveles](../docs/img/modelo.png)
 
-Lo que más pesa es la llave que recibe: si ya tiene reclamos, cuánta gente le envía y qué tan nueva es. El punto débil son las llaves sin ningún antecedente. De 113 estafas de octubre se escaparon 48, y con datos de un solo banco no hay cómo verlas. Ayudaría compartir llaves reportadas entre entidades.
+Lo que más pesa es la llave que recibe: si ya tiene reclamos, cuánta gente le envía y qué tan nueva es. El punto débil son las llaves sin ningún antecedente. De 113 estafas de octubre se escaparon 48, y con los datos de un solo banco no es posible detectarlas. Ayudaría compartir llaves reportadas entre entidades.
 
 Las alertas se pueden partir en dos. Por encima de una probabilidad de 0,30, entre el 84 % y el 95 % es fraude: se bloquea y se llama. Debajo queda la mayoría, con 9 % de fraude, y ahí entra el agente.
 
@@ -77,7 +77,7 @@ Falta examinarlo con Gemini. Para pasar debe dar 95 % o más de fichas válidas,
 ## 7. Qué propongo
 
 1. Apagar R1 y correr el modelo en paralelo cuatro semanas antes de reemplazar las reglas.
-2. Bloquear y llamar de una vez las alertas de probabilidad alta.
+2. Bloquear y llamar de inmediato en las alertas de probabilidad alta.
 3. Probar la nueva llamada en estafas con un grupo de control.
 4. Revisar las 47 cuentas marcadas y correr la regla de mulas todos los días.
 5. Poner un botón de reporte en la app, porque el reclamo es la mejor señal que hay.

@@ -1,42 +1,42 @@
 # Fraude en transferencias inmediatas
 
-Con Bre-B la plata llega en segundos, y la robada también. Este ejercicio busca que un banco detecte mejor ese fraude sin poner a más gente a revisar alertas. El banco («Banco Ejemplo») no existe y los datos son simulados.
+Con Bre-B el dinero llega en segundos, y el dinero robado también. Este proyecto analiza cómo un banco puede detectar mejor el fraude en transferencias inmediatas sin aumentar el equipo que revisa alertas. La entidad («Banco Ejemplo») es ficticia y los datos son simulados.
 
 ![Tablero de fraude](docs/img/tablero.png)
 
-[Ver el tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/) o leer [el informe](analisis/informe.md).
+[Ver el tablero](https://jdpachon9.github.io/fraude-pagos-inmediatos/) o leer [el informe al comité](analisis/informe.md).
 
-## Qué salió
+## Resultados
 
-Con las mismas 425 alertas de octubre, esto detectan las reglas actuales y esto un modelo de machine learning:
+Con el mismo número de alertas de octubre (425), este es el desempeño de las reglas actuales frente a un modelo de machine learning:
 
 | | Reglas | Modelo |
 |---|---:|---:|
 | Fraudes detectados | 14,8 % | 70,3 % |
-| Alertas que sí eran fraude | 5,4 % | 25,7 % |
+| Alertas que correspondían a fraude | 5,4 % | 25,7 % |
 | Ahorro neto del mes | $53,5 M | $90,0 M |
 
-Además:
+Otros hallazgos:
 
-- Las estafas, en las que el mismo cliente manda la plata engañado, son lo más difícil. De 26 que alertaron las reglas, solo 14 se frenaron al llamarlo.
-- La quincena no trae más estafas: en esos días, por cada mil transferencias hay la mitad.
-- Una suma de puntos sencilla marca 34 de las 35 cuentas mula que el banco terminó cerrando, con una mediana de 26 días de anticipación.
+- Las estafas, en las que el propio cliente transfiere bajo engaño, son el caso más difícil. De 26 que alertaron las reglas, solo 14 se detuvieron con la llamada de verificación.
+- La quincena no concentra más estafas: en los días de pago la tasa por cada mil transferencias es la mitad que el resto del mes.
+- Un puntaje sencillo identifica 34 de las 35 cuentas mula que el banco terminó cerrando, con una mediana de 26 días de anticipación.
 
-## Cómo está hecho
+## Metodología
 
-Son ocho fuentes que llegan desordenadas: horas en zonas distintas, montos escritos como texto, reclamos en Excel sin número de transacción. Python las limpia, oculta cédulas y llaves, y las carga en una bodega SQLite. Las [10 preguntas de negocio](sql/04_preguntas_negocio.sql) están resueltas en SQL.
+El proyecto integra ocho fuentes con problemas típicos de calidad: horas en distintas zonas horarias, montos registrados como texto y reclamos en Excel sin número de transacción. Python las limpia, enmascara cédulas y llaves, y las carga en una bodega SQLite. Las [10 preguntas de negocio](sql/04_preguntas_negocio.sql) se resuelven en SQL.
 
-El modelo es un gradient boosting (muchos árboles de decisión sumados), entrenado con junio a septiembre y probado con octubre. Cada variable usa solo lo que se sabía antes de la transferencia, porque si no, en las pruebas se ve muy bien y en la vida real falla.
+El modelo es un *gradient boosting* (un conjunto de árboles de decisión que se corrigen entre sí), entrenado con datos de junio a septiembre y evaluado con octubre. Cada variable usa únicamente información disponible antes de la transferencia; de lo contrario, el modelo luciría mejor en las pruebas de lo que funcionaría en producción.
 
-También hay un agente con Gemini que revisa las alertas dudosas y le deja al analista un resumen con la pregunta que conviene hacerle al cliente. No decide, y hay reglas que le impiden liberar, por ejemplo, montos altos o llaves con reclamos. Falta correr su examen con el modelo real.
+Un agente con Gemini revisa las alertas dudosas y prepara para el analista un resumen con la pregunta más útil para la llamada al cliente. El agente no toma decisiones, y hay reglas que le impiden liberar, por ejemplo, montos altos o llaves con reclamos. Su evaluación con el modelo real está pendiente.
 
 Herramientas: Python (pandas, scikit-learn, pytest), SQL, API de Gemini y un tablero en HTML.
 
-## Ojo con las cifras
+## Limitaciones
 
-Salen de [un simulador](datos/COMO_SE_SIMULO.md), así que muestran el método, no lo que pasaría en un banco real. El costo de revisar una alerta ($6.000) y qué tanto sirve llamar al cliente (40 % en estafas) son supuestos.
+Las cifras provienen de [un simulador](datos/COMO_SE_SIMULO.md): demuestran el método, no el resultado que tendría un banco real. El costo de revisar una alerta ($6.000) y la efectividad de la llamada al cliente (40 % en estafas) son supuestos.
 
-## Para correrlo
+## Reproducción
 
 ```bash
 pip install -r requirements.txt
@@ -44,6 +44,6 @@ make todo       # datos, limpieza, bodega, modelo y tablero
 make pruebas
 ```
 
-Para el agente hace falta una clave de Gemini en `GEMINI_API_KEY` y luego `make investigar`.
+El agente requiere una clave de Gemini en `GEMINI_API_KEY` y se ejecuta con `make investigar`.
 
-El código lo escribió la IA. Yo definí el problema, hasta dónde llegar y con qué medir cada resultado.
+El código se desarrolló con asistencia de inteligencia artificial. El planteamiento del problema, el alcance y los criterios de medición son de mi autoría.

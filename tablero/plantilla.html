@@ -159,7 +159,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
 
   <section>
     <h2>2. Dos fraudes distintos, dos respuestas distintas</h2>
-    <p class="bajada">En la toma de cuenta un tercero se apodera de la app (cambia la SIM o la clave y vacía la cuenta). En la estafa el propio cliente envía la plata, convencido por un engaño: su celular, su clave y su hora de siempre.</p>
+    <p class="bajada">En la toma de cuenta un tercero se apodera de la app (cambia la SIM o la clave y vacía la cuenta). En la estafa, el propio cliente envía el dinero convencido por un engaño: su celular, su clave y su hora de siempre.</p>
     <div class="rejilla-2">
       <div class="tarjeta">
         <h3>Fraude por cada mil transferencias, según la hora</h3>
@@ -236,7 +236,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
     <p class="bajada">{{ texto_mulas }}</p>
     <div class="rejilla-2">
       <div class="tarjeta">
-        <h3>Quién le envía plata a las cuentas marcadas</h3>
+        <h3>Quién envía dinero a las cuentas marcadas</h3>
         <p class="nota" id="nota-red"></p>
         <div class="grafico" id="g-red"></div>
       </div>
@@ -508,7 +508,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
       kpi("Lo que recibieron esas cuentas", mill(red.abiertas.recibido_millones)),
     );
     poner("lectura-mulas",
-      `La regla habría frenado las cuentas que el banco terminó cerrando **${num(mu.dias_de_adelanto_mediana)} días antes**, tiempo en el que siguieron recibiendo plata de víctimas. ` +
+      `La regla habría frenado las cuentas que el banco terminó cerrando **${num(mu.dias_de_adelanto_mediana)} días antes**, tiempo en el que siguieron recibiendo dinero de víctimas. ` +
       `Las ${red.abiertas.cuentas} cuentas marcadas que siguen abiertas recibieron de ${num(red.abiertas.remitentes)} personas: son la lista de revisión de esta semana.`);
   }
 

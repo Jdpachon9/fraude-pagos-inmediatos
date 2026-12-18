@@ -172,7 +172,7 @@ def simulador(t: pd.DataFrame) -> dict:
 
 
 def niveles(t: pd.DataFrame, metricas: dict) -> dict:
-    """Cola en dos niveles: lo casi seguro se bloquea de una vez; lo dudoso se investiga."""
+    """Cola en dos niveles: lo casi seguro se bloquea de inmediato; lo dudoso se investiga."""
     umbral = CONFIG["agente"]["probabilidad_muy_alta"]
     salida = {"umbral": umbral}
     for nombre, rango in [("validacion", CONFIG["modelo"]["validacion"]), ("prueba", CONFIG["modelo"]["prueba"])]:

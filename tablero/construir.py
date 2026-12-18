@@ -61,7 +61,7 @@ def textos(c: dict) -> dict:
             {"titulo": "Atender la cola en dos niveles.",
              "texto": (f" Las alertas con probabilidad de {umbral} o más fueron fraude "
                        f"{pct(n['validacion']['fraude_nivel_alto'])} de las veces en septiembre y "
-                       f"{pct(n['prueba']['fraude_nivel_alto'])} en octubre: se bloquean y se llama al cliente de una vez. "
+                       f"{pct(n['prueba']['fraude_nivel_alto'])} en octubre: se bloquean y se contacta al cliente de inmediato. "
                        f"El resto ({miles(n['prueba']['nivel_bajo'])} alertas en octubre, {pct(n['prueba']['fraude_nivel_bajo'])} "
                        f"de fraude, casi todo estafas) va a investigación, donde el agente de IA prepara la evidencia.")},
             {"titulo": "En la estafa, el problema ya no es detectar: es convencer a la víctima.",

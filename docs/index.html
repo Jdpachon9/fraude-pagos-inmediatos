@@ -159,7 +159,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
 
   <section>
     <h2>2. Dos fraudes distintos, dos respuestas distintas</h2>
-    <p class="bajada">En la toma de cuenta un tercero se apodera de la app (cambia la SIM o la clave y vacía la cuenta). En la estafa el propio cliente envía la plata, convencido por un engaño: su celular, su clave y su hora de siempre.</p>
+    <p class="bajada">En la toma de cuenta un tercero se apodera de la app (cambia la SIM o la clave y vacía la cuenta). En la estafa, el propio cliente envía el dinero convencido por un engaño: su celular, su clave y su hora de siempre.</p>
     <div class="rejilla-2">
       <div class="tarjeta">
         <h3>Fraude por cada mil transferencias, según la hora</h3>
@@ -236,7 +236,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
     <p class="bajada">2 pts si saca 70 % o más de lo recibido en menos de 24 h; 1 pt si le envían 2 o más personas; 1 pt si la cuenta tenía menos de 90 días al recibir; 2 pts si ya tiene reclamos. Se marca con 4 pts o más. No hay etiquetas suficientes para un modelo, así que se usa una regla transparente y se mide contra las cuentas que el banco terminó cerrando.</p>
     <div class="rejilla-2">
       <div class="tarjeta">
-        <h3>Quién le envía plata a las cuentas marcadas</h3>
+        <h3>Quién envía dinero a las cuentas marcadas</h3>
         <p class="nota" id="nota-red"></p>
         <div class="grafico" id="g-red"></div>
       </div>
@@ -282,7 +282,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
     <h2>8. Qué decidir</h2>
     <ol class="decisiones">
       <li><strong>Cambiar las reglas por el modelo, sin aumentar la carga del equipo.</strong> Con las mismas 425 alertas de octubre, el modelo detecta 70 % de los fraudes (las reglas, 15 %) y 79 % del valor. Son $36,5 M más de ahorro neto al mes. El primer paso no espera al modelo: apagar R1, que produce casi todas las alertas con 2,5 % de acierto.</li>
-      <li><strong>Atender la cola en dos niveles.</strong> Las alertas con probabilidad de 0,30 o más fueron fraude 95 % de las veces en septiembre y 84 % en octubre: se bloquean y se llama al cliente de una vez. El resto (450 alertas en octubre, 9 % de fraude, casi todo estafas) va a investigación, donde el agente de IA prepara la evidencia.</li>
+      <li><strong>Atender la cola en dos niveles.</strong> Las alertas con probabilidad de 0,30 o más fueron fraude 95 % de las veces en septiembre y 84 % en octubre: se bloquean y se contacta al cliente de inmediato. El resto (450 alertas en octubre, 9 % de fraude, casi todo estafas) va a investigación, donde el agente de IA prepara la evidencia.</li>
       <li><strong>En la estafa, el problema ya no es detectar: es convencer a la víctima.</strong> El modelo ya encuentra más de la mitad de las estafas, pero de las 26 que alertaron las reglas solo 14 se frenaron al llamar: la víctima, convencida, confirma que quiere enviar (los cálculos usan un 40 % prudente). Una pausa de 30 minutos con preguntas específicas para beneficiarios nuevos con llaves recientes, priorizando a los mayores de 60, vale $11,1 M al mes si sube el éxito al 70 %. Se prueba primero con un grupo de control.</li>
       <li><strong>Cerrar antes las cuentas mula propias.</strong> Una regla de puntos marca 34 de las 35 cuentas que el banco cerró, una mediana de 26 días antes. Hoy hay 47 cuentas marcadas abiertas que recibieron $139,0 M: revisarlas esta semana.</li>
       <li><strong>Medir con rezago y acelerar los reclamos.</strong> Las estafas se reclaman con una mediana de 5,9 días: evaluar el mes en curso subestima el fraude y premia al modelo equivocado. Y como la señal que más pesa son los reclamos previos contra la llave destino, cada reclamo que llega antes protege a los siguientes clientes: botón de reporte en la app y llaves reportadas compartidas con otras entidades.</li>
@@ -849,7 +849,7 @@ code { font-size: 12.5px; background: var(--superficie-2); padding: 1px 5px; bor
       kpi("Lo que recibieron esas cuentas", mill(red.abiertas.recibido_millones)),
     );
     poner("lectura-mulas",
-      `La regla habría frenado las cuentas que el banco terminó cerrando **${num(mu.dias_de_adelanto_mediana)} días antes**, tiempo en el que siguieron recibiendo plata de víctimas. ` +
+      `La regla habría frenado las cuentas que el banco terminó cerrando **${num(mu.dias_de_adelanto_mediana)} días antes**, tiempo en el que siguieron recibiendo dinero de víctimas. ` +
       `Las ${red.abiertas.cuentas} cuentas marcadas que siguen abiertas recibieron de ${num(red.abiertas.remitentes)} personas: son la lista de revisión de esta semana.`);
   }
 
