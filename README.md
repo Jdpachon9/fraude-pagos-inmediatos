@@ -1,3 +1,5 @@
+<p><a href="https://github.com/Jdpachon9"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/jd-linea-claro.svg"><img src="docs/marca/jd-linea.svg" alt="Juan David Pachón Moya" height="32"></picture></a></p>
+
 # Fraude en transferencias inmediatas
 
 Con Bre-B el dinero llega en segundos, y el dinero robado también. Este proyecto analiza cómo un banco puede detectar mejor el fraude en transferencias inmediatas sin aumentar el equipo que revisa alertas. La entidad («Banco Ejemplo») es ficticia y los datos son simulados.
