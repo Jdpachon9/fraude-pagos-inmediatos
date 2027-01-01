@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Política de seguridad: solo se ejecutan los programas de esta página, reconocidos por su huella, y nada se envía a otro sitio.
+     Las huellas las escribe tablero/construir.py; si se edita docs/index.html a mano, los programas dejan de funcionar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @HUELLAS@; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Fraude en transferencias inmediatas · Banco Ejemplo (datos simulados)</title>
 <meta name="description" content="Tablero de fraude en transferencias inmediatas: toma de cuenta y estafas, reglas contra modelo, simulador de la cola de alertas, cuentas mula y un investigador de alertas con IA. Proyecto de portafolio con datos simulados.">
 <style>

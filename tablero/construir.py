@@ -6,7 +6,10 @@ Uso:  python -m tablero.construir
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import re
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -85,6 +88,14 @@ def textos(c: dict) -> dict:
     }
 
 
+def con_huellas(html: str) -> str:
+    """La política de seguridad de la página solo admite los programas que trae escritos. Aquí se anota la huella de cada uno,
+    de modo que siempre corresponda a lo que quedó en el archivo."""
+    programas = re.findall(r"<script>(.*?)</script>", html, re.S)
+    huellas = (base64.b64encode(hashlib.sha256(p.encode("utf-8")).digest()).decode() for p in programas)
+    return html.replace("@HUELLAS@", " ".join(f"'sha256-{h}'" for h in huellas))
+
+
 def main() -> Path:
     c = json.loads((RAIZ / "resultados" / "cifras.json").read_text(encoding="utf-8"))
     t = textos(c)
@@ -96,7 +107,7 @@ def main() -> Path:
         graficos_js=(RAIZ / "tablero" / "graficos.js").read_text(encoding="utf-8"), **t)
     destino = RAIZ / "docs" / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(html, encoding="utf-8")
+    destino.write_text(con_huellas(html), encoding="utf-8")
     print(f"Tablero: {destino.relative_to(RAIZ)} ({len(html) / 1024:.0f} KB)")
     return destino
 
